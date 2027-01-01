@@ -755,7 +755,18 @@ function renderVotingScreen() {
   document.getElementById('alive-mw-count').textContent = aliveMw;
 
   document.getElementById('voting-grid').innerHTML = gamePlayers.map((p, idx) => {
-    if (!p.alive) return '';
+    if (!p.alive) {
+      return `
+        <div class="uc-card-locked p-2.5 flex flex-col items-center justify-center text-center gap-1.5 select-none opacity-75">
+          <div class="w-8 h-8 rounded-full bg-rose-500/15 border border-rose-500/30 text-uc flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </div>
+          <div class="text-xs font-extrabold text-slate-400 line-through truncate max-w-full px-1">${escapeHtml(p.name)}</div>
+          <div class="text-[10px] font-semibold text-slate-500">Tereliminasi</div>
+        </div>
+      `;
+    }
+
     const isSpiky = idx % 2 === 0;
     const silhouetteSvg = isSpiky
       ? `<svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none">
@@ -773,23 +784,6 @@ function renderVotingScreen() {
       </button>
     `;
   }).join('');
-
-  const elim = gamePlayers.filter(p => !p.alive);
-  const elimSection = document.getElementById('eliminated-section');
-  if (elim.length === 0) {
-    elimSection.classList.add('hidden');
-  } else {
-    elimSection.classList.remove('hidden');
-    document.getElementById('eliminated-grid').innerHTML = elim.map(p => `
-      <div class="uc-card-locked p-2.5 flex flex-col items-center justify-center text-center gap-1.5 select-none opacity-75">
-        <div class="w-8 h-8 rounded-full bg-rose-500/15 border border-rose-500/30 text-uc flex items-center justify-center">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </div>
-        <div class="text-xs font-extrabold text-slate-400 line-through truncate max-w-full px-1">${escapeHtml(p.name)}</div>
-        <div class="text-[10px] font-semibold text-slate-500">Tereliminasi</div>
-      </div>
-    `).join('');
-  }
 }
 
 function confirmElimination(idx) {
