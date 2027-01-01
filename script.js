@@ -756,15 +756,20 @@ function renderVotingScreen() {
 
   document.getElementById('voting-grid').innerHTML = gamePlayers.map((p, idx) => {
     if (!p.alive) return '';
+    const isSpiky = idx % 2 === 0;
+    const silhouetteSvg = isSpiky
+      ? `<svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none">
+           <path d="M22 52v-6c-6-2-9-8-9-14 0-5 2-8 4-10l-5-3 7-3c1-4 4-8 9-10l-2-4 7 3c5-1 10 1 13 5 3 4 4 9 4 14 0 7-4 13-10 16v6H22z" fill="#ffffff"/>
+         </svg>`
+      : `<svg class="w-12 h-12 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none">
+           <path d="M22 52v-6c-6-3-9-9-8-16 1-8 7-15 17-16 6 0 11 2 14 6 2 3 3 7 3 12 0 7-3 13-10 15v5H22z" fill="#ffffff"/>
+         </svg>`;
+
     return `
-      <button onclick="confirmElimination(${idx})" class="min-h-[72px] p-4 rounded-xl bg-surface hover:bg-elevated border border-line hover:border-uc transition text-left flex items-center justify-between gap-3 active:scale-[0.98] group">
-        <div class="min-w-0">
-          <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Aktif</div>
-          <div class="text-base font-extrabold text-white truncate">${escapeHtml(p.name)}</div>
-        </div>
-        <span class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/10 text-uc border border-rose-500/25 group-hover:bg-uc group-hover:text-white transition shrink-0">
-          Eliminasi
-        </span>
+      <button onclick="confirmElimination(${idx})" aria-label="Eliminasi ${escapeHtml(p.name)}" class="uc-card-yellow p-2.5 flex flex-col items-center justify-center text-center gap-1.5 cursor-pointer focus:outline-none">
+        ${silhouetteSvg}
+        <div class="text-xs sm:text-sm font-black text-white drop-shadow-sm truncate max-w-full px-1">${escapeHtml(p.name)}</div>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/20 text-white backdrop-blur-sm">Eliminasi</span>
       </button>
     `;
   }).join('');
@@ -776,9 +781,12 @@ function renderVotingScreen() {
   } else {
     elimSection.classList.remove('hidden');
     document.getElementById('eliminated-grid').innerHTML = elim.map(p => `
-      <div class="p-3.5 rounded-xl bg-bg border border-line/60 flex items-center justify-between gap-2 opacity-70">
-        <span class="font-semibold text-sm text-slate-400 line-through truncate">${escapeHtml(p.name)}</span>
-        <span class="px-2.5 py-1 rounded-md text-[11px] font-bold border bg-elevated text-slate-400 border-line shrink-0">Tereliminasi</span>
+      <div class="uc-card-locked p-2.5 flex flex-col items-center justify-center text-center gap-1.5 select-none opacity-75">
+        <div class="w-8 h-8 rounded-full bg-rose-500/15 border border-rose-500/30 text-uc flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </div>
+        <div class="text-xs font-extrabold text-slate-400 line-through truncate max-w-full px-1">${escapeHtml(p.name)}</div>
+        <div class="text-[10px] font-semibold text-slate-500">Tereliminasi</div>
       </div>
     `).join('');
   }
