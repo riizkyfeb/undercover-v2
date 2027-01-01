@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Undercover — Game Tim Indonesia</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            bg: 'var(--bg)',
+            surface: 'var(--surface)',
+            elevated: 'var(--elevated)',
+            line: 'var(--line)',
+            civ: '#38bdf8',
+            uc: '#f43f5e',
+            mw: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen bg-bg text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-100">
+
+  <!-- Ambient Cosmic Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb w-72 h-72 bg-[#00d2ff] top-[32%] left-1/2 -translate-x-1/2"></div>
+    <div class="ambient-orb w-64 h-64 bg-[#ff7e29] top-[8%] -right-16"></div>
+    <div class="ambient-orb w-72 h-72 bg-[#8b5cf6] -bottom-12 -left-16"></div>
+    <div class="ambient-dot w-1.5 h-1.5 top-[14%] left-[22%]" style="animation-delay: 0.2s;"></div>
+    <div class="ambient-dot w-1 h-1 top-[9%] right-[18%]" style="animation-delay: 1.1s;"></div>
+    <div class="ambient-dot w-1.5 h-1.5 top-[48%] left-[12%]" style="animation-delay: 2.0s;"></div>
+    <div class="ambient-dot w-1 h-1 top-[64%] right-[24%]" style="animation-delay: 0.7s;"></div>
+    <div class="ambient-dot w-1.5 h-1.5 bottom-[18%] left-[38%]" style="animation-delay: 1.5s;"></div>
+    <div class="ambient-dot w-1 h-1 top-[26%] right-[42%]" style="animation-delay: 2.5s;"></div>
+  </div>
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 border-b border-line/80 bg-bg/85 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button onclick="goHomeConfirm()" class="flex items-center gap-3 group focus:outline-none min-h-[44px]">
+        <div class="w-9 h-9 rounded-lg bg-surface border border-line flex items-center justify-center text-sky-400 group-hover:border-sky-400/60 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+        </div>
+        <div class="text-left leading-tight">
+          <div class="font-black tracking-tight text-white text-base sm:text-lg">UNDERCOVER</div>
+          <div class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">Pass & Play</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" id="theme-toggle-btn" aria-label="Ganti Tema Terang atau Gelap" title="Ganti Tema" class="min-h-[44px] w-11 rounded-lg bg-surface hover:bg-elevated border border-line text-slate-200 transition flex items-center justify-center">
+          <svg id="theme-icon-sun" class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="theme-icon-moon" class="hidden w-5 h-5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+        <button onclick="openTopicManager()" class="min-h-[44px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-surface hover:bg-elevated border border-line text-slate-200 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+          </svg>
+          <span class="hidden sm:inline">Kelola Topik</span>
+          <span class="sm:hidden">Topik</span>
+        </button>
+        <button onclick="openModal('howToPlayModal')" class="min-h-[44px] px-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-surface hover:bg-elevated border border-line text-slate-200 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="hidden sm:inline">Aturan</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24">
+
+    <!-- ==================== SCREEN 1: SETUP ==================== -->
+    <section id="screen-setup" class="fade-in space-y-5">
+      <div class="space-y-1">
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Siapkan Permainan</h1>
+        <p class="text-sm text-slate-400">
+          Atur topik, mode alur 1 device, pemain, dan komposisi peran.
+        </p>
+      </div>
+
+      <!-- Mode Alur Permainan Toggle -->
+      <div class="bg-surface border border-line rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">Mode Alur Permainan</h2>
+          <span class="text-[11px] font-semibold text-sky-400 bg-sky-500/10 border border-sky-500/25 px-2.5 py-0.5 rounded-full">1 Device</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="mode-btn-direct" onclick="setGameFlowMode('direct')" class="min-h-[58px] p-3.5 rounded-lg border text-left transition flex items-start gap-3">
+            <div class="w-8 h-8 rounded-md flex items-center justify-center shrink-0 mt-0.5 mode-icon">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+              <div class="font-bold text-sm text-white">Mode Cepat (1 Device)</div>
+              <div class="text-xs text-slate-400 mt-0.5">Setelah pilih kartu terakhir, langsung masuk ke Vote & Eliminasi.</div>
+            </div>
+          </button>
+
+          <button id="mode-btn-discussion" onclick="setGameFlowMode('discussion')" class="min-h-[58px] p-3.5 rounded-lg border text-left transition flex items-start gap-3">
+            <div class="w-8 h-8 rounded-md flex items-center justify-center shrink-0 mt-0.5 mode-icon">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="font-bold text-sm text-white">Mode Diskusi + Timer</div>
+              <div class="text-xs text-slate-400 mt-0.5">Ada layar urutan bicara & timer sebelum masuk ke Vote.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic / Category Selector -->
+      <div class="bg-surface border border-line rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">Topik / Kategori Kata</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Pilih satu kategori atau campur semua pasangan kata.</p>
+          </div>
+          <button onclick="openTopicManager()" class="min-h-[44px] px-3.5 rounded-lg text-xs font-bold text-sky-400 bg-sky-500/10 hover:bg-sky-500/15 border border-sky-500/30 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Tambah / Edit Topik
+          </button>
+        </div>
+        <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Players & Roles Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 bg-surface/95 border border-line rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">Jumlah Pemain</h2>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Tidak perlu isi nama di sini! Setiap pemain akan <strong>mengisi nama sekaligus memilih kartu kuning</strong> saat gilirannya tiba.
+            </p>
+          </div>
+          <div class="flex items-center justify-between bg-bg border border-line rounded-xl p-3">
+            <div>
+              <div class="text-xs font-semibold text-slate-400">Total Kartu</div>
+              <div class="text-2xl font-black text-white"><span id="player-count-label">5</span> Pemain</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changePlayerCount(-1)" aria-label="Kurangi pemain" class="w-11 h-11 rounded-lg bg-elevated hover:bg-slate-700 text-white font-bold text-xl flex items-center justify-center transition active:scale-95">−</button>
+              <span id="player-count-display" class="w-9 text-center font-black text-white text-xl">5</span>
+              <button onclick="changePlayerCount(1)" aria-label="Tambah pemain" class="w-11 h-11 rounded-lg bg-elevated hover:bg-slate-700 text-white font-bold text-xl flex items-center justify-center transition active:scale-95">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-surface/95 border border-line rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 rounded-lg bg-bg border border-line">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-civ"></span>
+                <div>
+                  <div class="text-sm font-bold text-white">Civilian</div>
+                  <div class="text-[11px] text-slate-400">Otomatis seimbang</div>
+                </div>
+              </div>
+              <span id="role-civilian-count" class="text-lg font-black text-civ px-3">3</span>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-lg bg-bg border border-line">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-uc"></span>
+                <div>
+                  <div class="text-sm font-bold text-white">Undercover</div>
+                  <div class="text-[11px] text-slate-400">Kata mirip tapi beda</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="changeUndercoverCount(-1)" class="w-10 h-10 rounded-md bg-elevated hover:bg-slate-700 border border-line text-white font-bold flex items-center justify-center active:scale-95">−</button>
+                <span id="role-undercover-count" class="w-6 text-center text-base font-black text-uc">1</span>
+                <button onclick="changeUndercoverCount(1)" class="w-10 h-10 rounded-md bg-elevated hover:bg-slate-700 border border-line text-white font-bold flex items-center justify-center active:scale-95">+</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-3 rounded-lg bg-bg border border-line">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-mw"></span>
+                <div>
+                  <div class="text-sm font-bold text-white">Mr. White</div>
+                  <div class="text-[11px] text-slate-400">Tanpa kata, harus menebak</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="changeMrWhiteCount(-1)" class="w-10 h-10 rounded-md bg-elevated hover:bg-slate-700 border border-line text-white font-bold flex items-center justify-center active:scale-95">−</button>
+                <span id="role-mrwhite-count" class="w-6 text-center text-base font-black text-mw">1</span>
+                <button onclick="changeMrWhiteCount(1)" class="w-10 h-10 rounded-md bg-elevated hover:bg-slate-700 border border-line text-white font-bold flex items-center justify-center active:scale-95">+</button>
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between gap-3 pt-2 border-t border-line cursor-pointer min-h-[44px]">
+              <div>
+                <div class="text-xs font-bold text-slate-200">Tampilkan Nama Peran di Kartu</div>
+                <div class="text-[11px] text-slate-400">Nonaktif = pemain hanya melihat kata</div>
+              </div>
+              <input type="checkbox" id="toggle-show-role" class="sr-only peer">
+              <div class="relative w-11 h-6 bg-elevated border border-line rounded-full peer peer-checked:bg-sky-500 peer-checked:border-sky-500 transition after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:w-4 after:h-4 after:transition-all peer-checked:after:translate-x-5 shrink-0"></div>
+            </label>
+          </div>
+
+          <button onclick="startGame()" class="w-full min-h-[52px] rounded-xl font-extrabold text-base bg-sky-500 hover:bg-sky-400 active:scale-[0.98] text-slate-950 transition flex items-center justify-center gap-2">
+            Mulai Bagikan Kartu
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: CARD PICKING ==================== -->
+    <section id="screen-pick" class="hidden fade-in space-y-5 relative pb-12">
+      <div class="relative text-center pt-1 pb-2">
+        <div id="active-turn-label" class="text-2xl sm:text-3xl font-black text-[#00d2ff] tracking-tight">Player 1</div>
+        <div class="text-sm sm:text-base font-medium text-slate-200 mt-0.5">Pilih kartu</div>
+        <button onclick="openModal('howToPlayModal')" aria-label="Aturan Bermain" class="absolute right-0 top-1 w-9 h-9 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white font-black text-base shadow-lg shadow-blue-500/30 flex items-center justify-center hover:brightness-110 active:scale-95 transition">
+          ?
+        </button>
+      </div>
+
+      <div class="max-w-md mx-auto w-full h-1.5 bg-surface/80 rounded-full overflow-hidden border border-line">
+        <div id="pick-progress-bar" class="h-full bg-[#00d2ff] transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div id="pick-cards-grid" class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md sm:max-w-lg mx-auto"></div>
+
+      <button onclick="openModal('quickMenuModal')" aria-label="Menu Cepat" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 text-white shadow-xl shadow-orange-600/35 flex items-center justify-center hover:brightness-110 active:scale-95 transition border border-orange-300/40">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- ==================== SCREEN 3: DISCUSSION + TIMER ==================== -->
+    <section id="screen-discussion" class="hidden fade-in space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Fase Diskusi • Putaran <span id="disc-round-number">1</span></span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-0.5">Jelaskan Kata Kalian</h2>
+          <p class="text-sm text-slate-400 mt-1">Sebutkan petunjuk singkat tanpa menyebut kata aslinya.</p>
+        </div>
+        <span class="px-3 py-1.5 rounded-lg bg-surface border border-line text-xs font-semibold text-slate-300">
+          Topik: <strong id="disc-category-label" class="text-white">-</strong>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-surface border border-line rounded-xl p-5 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-lg bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400 shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Pembicara Pertama</div>
+            <div id="disc-first-speaker" class="text-xl font-black text-white">-</div>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-line rounded-xl p-5 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Timer Diskusi</span>
+            <div class="flex items-center gap-1">
+              <button onclick="setTimerDuration(0)" data-timer="0" class="timer-preset min-h-[28px] px-2 rounded text-[11px] font-bold border border-line">Off</button>
+              <button onclick="setTimerDuration(60)" data-timer="60" class="timer-preset min-h-[28px] px-2 rounded text-[11px] font-bold border border-line">1m</button>
+              <button onclick="setTimerDuration(120)" data-timer="120" class="timer-preset min-h-[28px] px-2 rounded text-[11px] font-bold border border-line">2m</button>
+              <button onclick="setTimerDuration(180)" data-timer="180" class="timer-preset min-h-[28px] px-2 rounded text-[11px] font-bold border border-line">3m</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div id="timer-display" class="text-2xl font-black font-mono text-white">02:00</div>
+            <div class="flex items-center gap-2">
+              <button id="timer-toggle-btn" onclick="toggleTimer()" class="min-h-[38px] px-4 rounded-lg text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-400 border border-sky-500/30 transition">Mulai</button>
+              <button onclick="resetTimer()" class="w-10 h-10 rounded-lg bg-bg hover:bg-elevated border border-line text-slate-300 flex items-center justify-center transition" title="Reset">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-surface border border-line rounded-xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Urutan Bicara</h3>
+        <div id="disc-turn-order" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <button onclick="goToVoting()" class="w-full min-h-[52px] rounded-xl font-extrabold text-base bg-uc hover:bg-rose-400 active:scale-[0.98] text-white transition flex items-center justify-center gap-2">
+        Lanjut ke Vote & Eliminasi
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <!-- ==================== SCREEN 4: VOTE & ELIMINASI ==================== -->
+    <section id="screen-voting" class="hidden fade-in space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-uc">Vote & Eliminasi • Putaran <span id="vote-round-number">1</span></span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-0.5">Siapa yang Dieliminasi?</h2>
+          <p class="text-sm text-slate-400 mt-1">Diskusikan secara langsung, lalu ketuk pemain yang disepakati untuk dieliminasi.</p>
+        </div>
+        <span class="px-3 py-1.5 rounded-lg bg-surface border border-line text-xs font-semibold text-slate-300">
+          Topik: <strong id="vote-category-label" class="text-white">-</strong>
+        </span>
+      </div>
+
+      <div id="vote-speaker-hint" class="bg-surface border border-line rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 text-sm">
+          <span class="w-7 h-7 rounded-md bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+          </span>
+          <span class="text-slate-300">Urutan bicara: mulai dari <strong id="vote-first-speaker" class="text-white">-</strong></span>
+        </div>
+        <span id="vote-mode-pill" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-elevated text-slate-300 border border-line">
+          Mode Cepat (1 Device)
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <span class="px-3 py-1.5 rounded-lg bg-surface border border-line text-civ">
+          Civilian tersisa: <strong id="alive-civ-count">0</strong>
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-surface border border-line text-uc">
+          Undercover tersisa: <strong id="alive-uc-count">0</strong>
+        </span>
+        <span class="px-3 py-1.5 rounded-lg bg-surface border border-line text-mw">
+          Mr. White tersisa: <strong id="alive-mw-count">0</strong>
+        </span>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Pemain Aktif</h3>
+        <div id="voting-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div id="eliminated-section" class="hidden space-y-2.5 pt-2 border-t border-line">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Tereliminasi</h3>
+        <div id="eliminated-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <div id="back-to-disc-wrapper" class="hidden pt-2">
+        <button onclick="showScreen('screen-discussion')" class="min-h-[44px] px-4 rounded-lg text-sm font-semibold bg-surface hover:bg-elevated border border-line text-slate-300 transition">
+          ← Kembali ke Layar Diskusi & Timer
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: END GAME ==================== -->
+    <section id="screen-gameover" class="hidden fade-in space-y-5">
+      <div id="winner-banner" class="rounded-xl p-6 sm:p-8 text-center border bg-surface border-line space-y-2">
+        <div id="winner-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest border">
+          Permainan Selesai
+        </div>
+        <h2 id="winner-title" class="text-3xl sm:text-4xl font-black text-white tracking-tight">-</h2>
+        <p id="winner-subtitle" class="text-sm sm:text-base text-slate-300 max-w-lg mx-auto">-</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-surface border border-sky-500/40 rounded-xl p-5 text-center">
+          <div class="text-xs font-bold uppercase tracking-wider text-civ mb-1">Kata Civilian</div>
+          <div id="end-civilian-word" class="text-2xl sm:text-3xl font-black text-white">-</div>
+        </div>
+        <div class="bg-surface border border-rose-500/40 rounded-xl p-5 text-center">
+          <div class="text-xs font-bold uppercase tracking-wider text-uc mb-1">Kata Undercover</div>
+          <div id="end-undercover-word" class="text-2xl sm:text-3xl font-black text-white">-</div>
+        </div>
+      </div>
+
+      <div class="text-center text-xs text-slate-400">
+        Kategori: <strong id="end-category-name" class="text-slate-200">-</strong>
+      </div>
+
+      <div class="bg-surface border border-line rounded-xl p-4 sm:p-5 space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Ringkasan Peran Semua Pemain</h3>
+        <div id="end-players-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button onclick="playAgainSameCategory()" class="w-full min-h-[52px] rounded-xl font-extrabold text-base bg-sky-500 hover:bg-sky-400 active:scale-[0.98] text-slate-950 transition">
+          Main Lagi (Topik Sama)
+        </button>
+        <button onclick="goToSetup()" class="w-full min-h-[52px] rounded-xl font-extrabold text-base bg-surface hover:bg-elevated border border-line text-white transition">
+          Kembali ke Pengaturan
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: CARD REVEAL ==================== -->
+  <div id="cardRevealModal" class="hidden fixed inset-0 z-50 flex items-start pt-16 sm:items-center sm:pt-4 justify-center p-4 overflow-y-auto bg-black/80 backdrop-blur-sm">
+    <div class="pop-in w-full max-w-sm bg-surface border border-line rounded-2xl p-5 text-center space-y-3.5 shadow-2xl">
+      <div class="space-y-0.5">
+        <p id="modal-card-turn-badge" class="text-xs font-bold uppercase tracking-widest text-[#00d2ff]">Player 1</p>
+        <h3 id="modal-card-title" class="text-xl sm:text-2xl font-black text-white">Masukkan Nama Anda</h3>
+      </div>
+
+      <div id="modal-card-step-hidden" class="space-y-3 py-0.5">
+        <div class="w-14 h-14 mx-auto rounded-xl bg-gradient-to-br from-[#ffe01b] to-[#ffb800] flex items-center justify-center shadow-lg shadow-amber-500/20">
+          <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none">
+            <path d="M22 50v-6c-6-3-9-9-8-16 1-8 7-15 17-16 6 0 11 2 14 6 2 3 3 7 3 12 0 7-3 13-10 15v5H22z" fill="#ffffff"/>
+            <text x="32" y="39" text-anchor="middle" fill="#ffb800" font-size="22" font-weight="900" font-family="Inter, sans-serif">?</text>
+          </svg>
+        </div>
+        <div class="text-left space-y-1">
+          <label for="modal-player-name-input" class="block text-xs font-semibold text-slate-400">Nama Pemain</label>
+          <input id="modal-player-name-input" type="text" maxlength="20" enterkeyhint="go" placeholder="Player 1" onkeydown="if(event.key==='Enter'){event.preventDefault();revealActiveCardWord();}" class="w-full min-h-[46px] px-4 rounded-xl bg-bg border border-line text-white font-bold text-base placeholder-slate-500 focus:outline-none focus:border-[#00d2ff] transition">
+        </div>
+        <p class="text-[11px] text-slate-400 leading-snug">Pastikan hanya kamu yang melihat layar setelah menekan tombol di bawah.</p>
+        <button onclick="revealActiveCardWord()" class="no-select w-full min-h-[46px] rounded-xl font-extrabold text-base bg-[#00d2ff] hover:bg-sky-300 text-slate-950 transition">
+          Lihat Kata Rahasia
+        </button>
+        <button onclick="closeModal('cardRevealModal')" class="w-full min-h-[40px] rounded-xl font-semibold text-sm bg-bg hover:bg-elevated border border-line text-slate-300 transition">
+          Pilih Kartu Lain
+        </button>
+      </div>
+
+      <div id="modal-card-step-shown" class="hidden space-y-5">
+        <div id="modal-word-box" class="rounded-xl p-6 border bg-bg border-line space-y-2">
+          <div id="modal-role-badge" class="hidden inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border"></div>
+          <div id="modal-secret-word" class="text-3xl font-black tracking-tight text-white break-words">-</div>
+          <p id="modal-secret-sub" class="text-xs text-slate-400 leading-relaxed">-</p>
+        </div>
+        <button id="modal-card-next-btn" onclick="lockAndCloseCard()" class="w-full min-h-[50px] rounded-xl font-extrabold text-base bg-elevated hover:bg-slate-600 border border-line text-white transition">
+          Tutup & Lanjut ke Pemain Berikutnya
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: QUICK MENU ==================== -->
+  <div id="quickMenuModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="pop-in w-full max-w-xs bg-surface border border-line rounded-2xl p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between pb-2 border-b border-line">
+        <h3 class="text-base font-extrabold text-white">Menu Cepat</h3>
+        <button onclick="closeModal('quickMenuModal')" class="w-8 h-8 rounded-lg bg-elevated hover:bg-slate-700 text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+      <button onclick="toggleTheme()" class="w-full min-h-[46px] px-4 rounded-xl bg-bg hover:bg-elevated border border-line text-left text-sm font-bold text-white flex items-center justify-between gap-2.5 transition">
+        <span class="flex items-center gap-2.5">
+          <span id="quick-menu-theme-emoji">☀️</span>
+          <span>Tema: <span id="quick-menu-theme-label">Gelap</span></span>
+        </span>
+        <span class="text-xs font-semibold text-sky-400">Ubah</span>
+      </button>
+      <button onclick="closeModal('quickMenuModal'); openTopicManager()" class="w-full min-h-[46px] px-4 rounded-xl bg-bg hover:bg-elevated border border-line text-left text-sm font-bold text-white flex items-center gap-2.5 transition">
+        <span class="text-sky-400">🏷️</span> Kelola Topik
+      </button>
+      <button onclick="closeModal('quickMenuModal'); playAgainSameCategory()" class="w-full min-h-[46px] px-4 rounded-xl bg-bg hover:bg-elevated border border-line text-left text-sm font-bold text-white flex items-center gap-2.5 transition">
+        <span class="text-amber-400">🔄</span> Ulangi Ronde
+      </button>
+      <button onclick="closeModal('quickMenuModal'); goToSetup()" class="w-full min-h-[46px] px-4 rounded-xl bg-bg hover:bg-elevated border border-line text-left text-sm font-bold text-rose-400 flex items-center gap-2.5 transition">
+        <span>⚙️</span> Kembali ke Pengaturan
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MR. WHITE GUESS ==================== -->
+  <div id="mrWhiteGuessModal" class="hidden fixed inset-0 z-50 flex items-start pt-16 sm:items-center sm:pt-4 justify-center p-4 overflow-y-auto bg-black/85 backdrop-blur-sm">
+    <div class="pop-in w-full max-w-md bg-surface border border-amber-500/40 rounded-2xl p-5 sm:p-6 text-center space-y-4 shadow-2xl">
+      <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/15 text-mw border border-amber-500/30">
+        Kesempatan Terakhir Mr. White
+      </div>
+      <div class="space-y-1">
+        <h3 class="text-2xl font-black text-white"><span id="mw-guess-name">-</span> Terungkap!</h3>
+        <p class="text-sm text-slate-300">
+          Tebak <strong>Kata Civilian</strong> dengan tepat sekarang untuk langsung mencuri kemenangan!
+        </p>
+      </div>
+      <input id="mw-guess-input" type="text" enterkeyhint="go" onkeydown="if(event.key==='Enter'){event.preventDefault();submitMrWhiteGuess();}" placeholder="Ketik tebakan kata Civilian..." class="w-full min-h-[48px] px-4 rounded-xl bg-bg border border-line text-white text-center font-bold text-base placeholder-slate-500 focus:outline-none focus:border-amber-400">
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="skipMrWhiteGuess()" class="min-h-[46px] rounded-xl font-bold text-sm bg-bg hover:bg-elevated border border-line text-slate-300 transition">Lewati</button>
+        <button onclick="submitMrWhiteGuess()" class="min-h-[46px] rounded-xl font-extrabold text-sm bg-mw hover:bg-amber-400 text-slate-950 transition">Tebak!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM ELIMINATION ==================== -->
+  <div id="confirmElimModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="pop-in w-full max-w-sm bg-surface border border-line rounded-2xl p-6 text-center space-y-5 shadow-2xl">
+      <div class="space-y-1">
+        <p class="text-xs font-bold uppercase tracking-widest text-uc">Konfirmasi Eliminasi</p>
+        <h3 class="text-2xl font-black text-white"><span id="confirm-elim-name">-</span></h3>
+        <p class="text-sm text-slate-400">Yakin ingin mengeliminasi pemain ini dari permainan?</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="closeModal('confirmElimModal')" class="min-h-[48px] rounded-xl font-bold text-sm bg-bg hover:bg-elevated border border-line text-slate-300 transition">Batal</button>
+        <button onclick="executeElimination()" class="min-h-[48px] rounded-xl font-extrabold text-sm bg-uc hover:bg-rose-400 text-white transition">Eliminasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: REVEAL ELIMINATED ROLE ==================== -->
+  <div id="revealElimModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="pop-in w-full max-w-sm bg-surface border border-line rounded-2xl p-6 text-center space-y-5 shadow-2xl">
+      <div class="space-y-1">
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Status Eliminasi</p>
+        <h3 id="reveal-elim-name" class="text-2xl font-black text-white">-</h3>
+      </div>
+      <div id="reveal-elim-role-box" class="py-5 px-4 rounded-xl border bg-bg border-line space-y-1.5">
+        <div id="reveal-elim-role" class="text-2xl font-black text-slate-200 tracking-wide">TERELIMINASI</div>
+        <p class="text-xs text-slate-400">Peran dirahasiakan hingga permainan berakhir.</p>
+      </div>
+      <button onclick="afterEliminationReveal()" class="w-full min-h-[50px] rounded-xl font-extrabold text-base bg-sky-500 hover:bg-sky-400 text-slate-950 transition">
+        Lanjutkan
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TOPIC & WORD MANAGER ==================== -->
+  <div id="topicManagerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm">
+    <div class="pop-in w-full max-w-3xl max-h-[90vh] flex flex-col bg-surface border border-line rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between bg-bg/60">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Manajer Topik & Kata Kustom</h3>
+          <p class="text-xs text-slate-400">Otomatis tersimpan di browser (localStorage)</p>
+        </div>
+        <button onclick="closeModal('topicManagerModal')" class="w-10 h-10 rounded-lg bg-elevated hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+        <div class="bg-bg border border-line rounded-xl p-4 space-y-3">
+          <h4 class="text-sm font-bold text-white">Buat Topik Baru</h4>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="new-category-name" type="text" placeholder="Contoh: Anak Kantor, Kuliner Lokal..." class="flex-1 min-h-[44px] px-3.5 rounded-lg bg-surface border border-line text-white text-sm placeholder-slate-500 focus:outline-none focus:border-sky-400">
+            <button onclick="createNewCategory()" class="min-h-[44px] px-5 rounded-lg font-bold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 transition shrink-0">
+              + Buat Topik
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-sm font-bold text-white">Pilih Topik:</label>
+            <div class="flex items-center gap-2">
+              <select id="manager-category-select" onchange="renderManagerWords()" class="min-h-[44px] px-3.5 rounded-lg bg-bg border border-line text-white text-sm font-semibold focus:outline-none focus:border-sky-400"></select>
+              <button id="delete-category-btn" onclick="deleteSelectedCategory()" class="hidden min-h-[44px] px-3.5 rounded-lg text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-uc border border-rose-500/30 transition">
+                Hapus
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-bg border border-line rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="word-form-title" class="text-sm font-bold text-white">Tambah Pasangan Kata</h4>
+              <button id="cancel-edit-word-btn" onclick="cancelEditWord()" class="hidden text-xs font-semibold text-slate-400 hover:text-white">Batal Edit</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-civ mb-1">Kata Civilian</label>
+                <input id="input-civ-word" type="text" placeholder="Contoh: Kopi" class="w-full min-h-[44px] px-3.5 rounded-lg bg-surface border border-line text-white text-sm placeholder-slate-500 focus:outline-none focus:border-sky-400">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-uc mb-1">Kata Undercover</label>
+                <input id="input-uc-word" type="text" placeholder="Contoh: Teh" class="w-full min-h-[44px] px-3.5 rounded-lg bg-surface border border-line text-white text-sm placeholder-slate-500 focus:outline-none focus:border-rose-400">
+              </div>
+            </div>
+            <button onclick="saveWordPair()" class="w-full sm:w-auto min-h-[44px] px-5 rounded-lg font-bold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 transition">
+              Simpan Pasangan Kata
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+              <span>Daftar Kata (<span id="manager-word-count">0</span> pasang)</span>
+              <span class="hidden sm:inline">Civilian vs Undercover</span>
+            </div>
+            <div id="manager-words-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-line bg-bg/60 flex items-center justify-between">
+        <button onclick="resetDefaultData()" class="min-h-[40px] text-xs font-semibold text-slate-400 hover:text-uc transition">
+          Reset Data Bawaan
+        </button>
+        <button onclick="closeModal('topicManagerModal')" class="min-h-[44px] px-5 rounded-lg text-sm font-bold bg-elevated hover:bg-slate-600 border border-line text-white transition">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HOW TO PLAY ==================== -->
+  <div id="howToPlayModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="pop-in w-full max-w-lg max-h-[85vh] flex flex-col bg-surface border border-line rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between bg-bg/60">
+        <h3 class="text-lg font-extrabold text-white">Aturan Bermain</h3>
+        <button onclick="closeModal('howToPlayModal')" class="w-10 h-10 rounded-lg bg-elevated hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-300 leading-relaxed">
+        <div class="space-y-2.5">
+          <div class="p-3.5 rounded-xl bg-bg border border-sky-500/30">
+            <div class="font-bold text-civ mb-0.5">Civilian</div>
+            <p class="text-xs text-slate-300">Mendapat kata yang sama. Tugas: temukan & eliminasi semua Undercover dan Mr. White.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-bg border border-rose-500/30">
+            <div class="font-bold text-uc mb-0.5">Undercover</div>
+            <p class="text-xs text-slate-300">Mendapat kata mirip tapi berbeda. Tugas: berbaur dan bertahan hingga jumlah penyusup sama atau lebih banyak dari Civilian.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-bg border border-amber-500/30">
+            <div class="font-bold text-mw mb-0.5">Mr. White</div>
+            <p class="text-xs text-slate-300">Tidak mendapat kata. Jika tereliminasi, Mr. White mendapat 1 kesempatan menebak kata Civilian untuk langsung menang.</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400">
+          Di <strong>Mode Cepat (1 Device)</strong>, begitu semua pemain selesai membuka kartunya, aplikasi langsung masuk ke layar <strong>Vote & Eliminasi</strong> agar permainan lebih praktis.
+        </p>
+      </div>
+      <div class="px-5 py-3.5 border-t border-line bg-bg/60">
+        <button onclick="closeModal('howToPlayModal')" class="w-full min-h-[44px] rounded-xl font-bold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 transition">
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-lg bg-elevated border border-line text-white text-sm font-semibold shadow-2xl pop-in"></div>
+
+  <!-- Game Script -->
+  <script src="script.js"></script>
+</body>
+</html>

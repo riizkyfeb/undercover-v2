@@ -1,0 +1,175 @@
+:root,
+html[data-theme="dark"] {
+  --bg: #0d0f12;
+  --surface: #161a22;
+  --elevated: #1e2430;
+  --line: #2a3140;
+  --text-primary: #f3f4f6;
+  --text-secondary: #94a3b8;
+  --ambient-grad: radial-gradient(circle at 50% 0%, #161d30 0%, #0d0f12 65%);
+  --orb-opacity: 0.32;
+  --dot-color: rgba(255, 255, 255, 0.85);
+  --card-shadow: 0 10px 24px -6px rgba(255, 184, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --card-hover-shadow: 0 14px 28px -6px rgba(255, 196, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --locked-bg: rgba(22, 26, 34, 0.72);
+  --locked-border: rgba(42, 49, 64, 0.9);
+  --header-bg: rgba(13, 15, 18, 0.85);
+}
+
+html[data-theme="light"] {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --elevated: #e8edf5;
+  --line: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --ambient-grad: radial-gradient(circle at 50% 0%, #e0ecff 0%, #f4f6fb 65%);
+  --orb-opacity: 0.22;
+  --dot-color: rgba(14, 165, 233, 0.45);
+  --card-shadow: 0 8px 20px -6px rgba(217, 119, 6, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --card-hover-shadow: 0 12px 24px -6px rgba(217, 119, 6, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --locked-bg: rgba(255, 255, 255, 0.78);
+  --locked-border: rgba(203, 213, 225, 0.95);
+  --header-bg: rgba(244, 246, 251, 0.88);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Cosmic ambient orbs */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--ambient-grad);
+  transition: background 0.3s ease;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: var(--orb-opacity);
+  transition: opacity 0.3s ease;
+}
+
+.ambient-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--dot-color);
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.9); }
+  50% { opacity: 0.95; transform: scale(1.2); }
+}
+
+/* Yellow-gold card */
+.uc-card-yellow {
+  background: linear-gradient(145deg, #ffe01b 0%, #ffb800 100%);
+  box-shadow: var(--card-shadow);
+  border-radius: 16px;
+  aspect-ratio: 3 / 4;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.uc-card-yellow:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.uc-card-yellow:active {
+  transform: scale(0.96);
+}
+
+.uc-card-locked {
+  background: var(--locked-bg);
+  border: 1px solid var(--locked-border);
+  border-radius: 16px;
+  aspect-ratio: 3 / 4;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* High-contrast light mode overrides for hardcoded dark utility classes */
+html[data-theme="light"] header {
+  background-color: var(--header-bg) !important;
+}
+
+html[data-theme="light"] .text-white {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-slate-100,
+html[data-theme="light"] .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html[data-theme="light"] .text-slate-300,
+html[data-theme="light"] .text-slate-400 {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .text-slate-500 {
+  color: #64748b !important;
+}
+
+html[data-theme="light"] .bg-slate-700,
+html[data-theme="light"] .hover\:bg-slate-700:hover,
+html[data-theme="light"] .hover\:bg-slate-600:hover {
+  background-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] .placeholder-slate-500::placeholder {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="light"] .bg-black\/80,
+html[data-theme="light"] .bg-black\/85 {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+html[data-theme="light"] .text-slate-950 {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] button.bg-uc,
+html[data-theme="light"] button[aria-label="Aturan Bermain"],
+html[data-theme="light"] button[aria-label="Menu Cepat"] {
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .uc-card-yellow svg text {
+  fill: #d97706;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
