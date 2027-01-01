@@ -19,7 +19,15 @@ const DEFAULT_CATEGORIES = [
       ['Cokelat', 'Vanila'],
       ['Pizza', 'Burger'],
       ['Pisang Goreng', 'Tahu Isi'],
-      ['Gado-Gado', 'Pecel']
+      ['Gado-Gado', 'Pecel'],
+      ['Soto', 'Rawon'],
+      ['Bubur Ayam', 'Lontong Sayur'],
+      ['Sushi', 'Sashimi'],
+      ['Donat', 'Croissant'],
+      ['Susu', 'Yoghurt'],
+      ['Sambal', 'Saus Tomat'],
+      ['Kerupuk', 'Keripik'],
+      ['Nasi Padang', 'Nasi Uduk']
     ]
   },
   {
@@ -36,7 +44,13 @@ const DEFAULT_CATEGORIES = [
       ['Mall', 'Pasar'],
       ['Restoran', 'Kafe'],
       ['Bali', 'Lombok'],
-      ['Perpustakaan', 'Toko Buku']
+      ['Perpustakaan', 'Toko Buku'],
+      ['Rumah Sakit', 'Klinik'],
+      ['Sekolah', 'Kampus'],
+      ['Museum', 'Galeri Seni'],
+      ['Kantor', 'Coworking Space'],
+      ['Taman', 'Alun-Alun'],
+      ['Pelabuhan', 'Terminal']
     ]
   },
   {
@@ -52,7 +66,13 @@ const DEFAULT_CATEGORIES = [
       ['Wi-Fi', 'Bluetooth'],
       ['Mouse', 'Touchpad'],
       ['Charger', 'Powerbank'],
-      ['YouTube', 'Netflix']
+      ['YouTube', 'Netflix'],
+      ['Google Maps', 'Waze'],
+      ['Shopee', 'Tokopedia'],
+      ['Gojek', 'Grab'],
+      ['Headset', 'Speaker'],
+      ['Keyboard', 'Gamepad'],
+      ['Kamera', 'Webcam']
     ]
   },
   {
@@ -68,7 +88,13 @@ const DEFAULT_CATEGORIES = [
       ['Memasak', 'Memanggang'],
       ['Karaoke', 'Konser'],
       ['Camping', 'Hiking'],
-      ['Fotografi', 'Videografi']
+      ['Fotografi', 'Videografi'],
+      ['Sepak Bola', 'Futsal'],
+      ['Catur', 'Ular Tangga'],
+      ['Menyanyi', 'Menari'],
+      ['Melukis', 'Menggambar'],
+      ['Bersepeda', 'Skateboard'],
+      ['Memancing', 'Berburu']
     ]
   },
   {
@@ -84,7 +110,53 @@ const DEFAULT_CATEGORIES = [
       ['Bantal', 'Guling'],
       ['Sendok', 'Garpu'],
       ['Cermin', 'Kaca'],
-      ['Sapu', 'Pel']
+      ['Sapu', 'Pel'],
+      ['Kunci', 'Gembok'],
+      ['Handuk', 'Tisu'],
+      ['Sabun', 'Sampo'],
+      ['Kipas Angin', 'AC'],
+      ['Pulpen', 'Pensil'],
+      ['Sofa', 'Kursi']
+    ]
+  },
+  {
+    id: 'profesi',
+    name: 'Profesi & Pekerjaan',
+    emoji: '🧑‍💼',
+    custom: false,
+    pairs: [
+      ['Dokter', 'Perawat'],
+      ['Guru', 'Dosen'],
+      ['Polisi', 'Satpam'],
+      ['Pilot', 'Masinis'],
+      ['Chef', 'Barista'],
+      ['Aktor', 'Penyanyi'],
+      ['Programmer', 'Desainer'],
+      ['Wartawan', 'Penulis'],
+      ['Arsitek', 'Kontraktor'],
+      ['Pengacara', 'Hakim'],
+      ['Petani', 'Nelayan'],
+      ['Kurir', 'Sopir']
+    ]
+  },
+  {
+    id: 'hewan',
+    name: 'Hewan & Alam',
+    emoji: '🐾',
+    custom: false,
+    pairs: [
+      ['Kucing', 'Anjing'],
+      ['Singa', 'Harimau'],
+      ['Gajah', 'Badak'],
+      ['Hiu', 'Lumba-lumba'],
+      ['Elang', 'Garuda'],
+      ['Ular', 'Kadal'],
+      ['Kelinci', 'Hamster'],
+      ['Kuda', 'Zebra'],
+      ['Katak', 'Kodok'],
+      ['Lebah', 'Tawon'],
+      ['Kupu-kupu', 'Ngengat'],
+      ['Pinguin', 'Bebek']
     ]
   }
 ];
