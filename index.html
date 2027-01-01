@@ -150,22 +150,22 @@
 
       <!-- Players & Roles Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-6 bg-surface/95 border border-line rounded-xl p-5 flex flex-col justify-between gap-4">
+        <div class="lg:col-span-6 bento-purple rounded-2xl p-5 flex flex-col justify-between gap-4">
           <div class="space-y-2">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">Jumlah Pemain</h2>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Tidak perlu isi nama di sini! Setiap pemain akan <strong>mengisi nama sekaligus memilih kartu kuning</strong> saat gilirannya tiba.
+            <h2 class="text-sm font-extrabold uppercase tracking-wider">Jumlah Pemain</h2>
+            <p class="text-xs opacity-90 leading-relaxed">
+              Tidak perlu isi nama di sini! Setiap pemain akan <strong>mengisi nama sekaligus memilih kartu</strong> saat gilirannya tiba.
             </p>
           </div>
-          <div class="flex items-center justify-between bg-bg border border-line rounded-xl p-3">
+          <div class="flex items-center justify-between bg-black/20 backdrop-blur-sm border border-white/20 rounded-2xl p-3">
             <div>
-              <div class="text-xs font-semibold text-slate-400">Total Kartu</div>
-              <div class="text-2xl font-black text-white"><span id="player-count-label">5</span> Pemain</div>
+              <div class="text-xs font-semibold opacity-85">Total Kartu</div>
+              <div class="text-2xl font-black"><span id="player-count-label">5</span> Pemain</div>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="changePlayerCount(-1)" aria-label="Kurangi pemain" class="w-11 h-11 rounded-lg bg-elevated hover:bg-slate-700 text-white font-bold text-xl flex items-center justify-center transition active:scale-95">−</button>
+              <button onclick="changePlayerCount(-1)" aria-label="Kurangi pemain" class="w-11 h-11 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xl flex items-center justify-center transition active:scale-95">−</button>
               <span id="player-count-display" class="w-9 text-center font-black text-white text-xl">5</span>
-              <button onclick="changePlayerCount(1)" aria-label="Tambah pemain" class="w-11 h-11 rounded-lg bg-elevated hover:bg-slate-700 text-white font-bold text-xl flex items-center justify-center transition active:scale-95">+</button>
+              <button onclick="changePlayerCount(1)" aria-label="Tambah pemain" class="w-11 h-11 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xl flex items-center justify-center transition active:scale-95">+</button>
             </div>
           </div>
         </div>
@@ -223,7 +223,7 @@
             </label>
           </div>
 
-          <button onclick="startGame()" class="w-full min-h-[52px] rounded-xl font-extrabold text-base bg-sky-500 hover:bg-sky-400 active:scale-[0.98] text-slate-950 transition flex items-center justify-center gap-2">
+          <button onclick="startGame()" class="bento-orange w-full min-h-[54px] rounded-2xl font-extrabold text-base hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center gap-2">
             Mulai Bagikan Kartu
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
           </button>
