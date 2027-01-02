@@ -512,7 +512,6 @@ function openCardModal(idx) {
   input.value = '';
   input.placeholder = `Player ${turnNum}`;
   openModal('cardRevealModal');
-  setTimeout(() => input.focus(), 120);
 }
 
 function revealActiveCardWord() {
@@ -528,18 +527,25 @@ function revealActiveCardWord() {
   document.getElementById('modal-card-step-hidden').classList.add('hidden');
   document.getElementById('modal-card-step-shown').classList.remove('hidden');
 
+  const wordBox = document.getElementById('modal-word-box');
   const roleBadge = document.getElementById('modal-role-badge');
   const wordEl = document.getElementById('modal-secret-word');
   const subEl = document.getElementById('modal-secret-sub');
 
-  if (showRole) {
+  // Reset box styling to default before applying role-specific theme
+  wordBox.className = 'rounded-xl p-6 border bg-bg border-line space-y-2.5';
+
+  if (p.role === 'dewi') {
+    // Always highlight Dewi Keadilan so it is immediately noticeable
+    wordBox.className = 'rounded-xl p-6 border-2 border-purple-400 bg-gradient-to-b from-purple-500/25 via-purple-900/35 to-bg space-y-3 shadow-lg shadow-purple-500/25';
+    roleBadge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider border border-purple-300/60 bg-purple-500 text-white shadow-md shadow-purple-500/30';
+    roleBadge.textContent = '⚖️ Dewi Keadilan';
+    roleBadge.classList.remove('hidden');
+  } else if (showRole) {
     roleBadge.classList.remove('hidden');
     if (p.role === 'civilian') {
       roleBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border bg-sky-500/15 text-civ border-sky-500/30';
       roleBadge.textContent = 'Civilian';
-    } else if (p.role === 'dewi') {
-      roleBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border bg-purple-500/15 text-purple-300 border-purple-500/30';
-      roleBadge.textContent = 'Dewi Keadilan';
     } else if (p.role === 'undercover') {
       roleBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border bg-rose-500/15 text-uc border-rose-500/30';
       roleBadge.textContent = 'Undercover';
@@ -557,8 +563,8 @@ function revealActiveCardWord() {
     subEl.textContent = 'Kamu tidak mendapat kata. Dengarkan petunjuk pemain lain dan berbaurlah!';
   } else if (p.role === 'dewi') {
     wordEl.textContent = p.word;
-    wordEl.className = 'text-3xl font-black tracking-tight text-purple-300 break-words';
-    subEl.textContent = 'Kamu adalah Dewi Keadilan! Saat voting seri (draw), kamu menentukan siapa yang tereliminasi — tetap aktif walau sudah tereliminasi.';
+    wordEl.className = 'text-3xl font-black tracking-tight text-purple-200 break-words';
+    subEl.textContent = 'Peran Spesial: Saat voting seri (draw), kamu menentukan siapa yang tereliminasi — tetap aktif walau sudah tereliminasi.';
   } else {
     wordEl.textContent = p.word;
     wordEl.className = 'text-3xl font-black tracking-tight text-white break-words';
