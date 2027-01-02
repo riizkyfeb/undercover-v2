@@ -842,8 +842,6 @@ function renderVotingScreen() {
   document.getElementById('vote-first-speaker').textContent = firstSpeakerName;
   document.getElementById('vote-mode-pill').textContent = gameFlowMode === 'direct' ? 'Mode Cepat (1 Device)' : 'Mode Diskusi + Timer';
   document.getElementById('back-to-disc-wrapper').classList.toggle('hidden', gameFlowMode === 'direct');
-  const hasDewi = gamePlayers.some(p => p.role === 'dewi');
-  document.getElementById('dewi-draw-wrapper').classList.toggle('hidden', !hasDewi);
 
   const aliveCiv = gamePlayers.filter(p => p.alive && (p.role === 'civilian' || p.role === 'dewi')).length;
   const aliveUc = gamePlayers.filter(p => p.alive && p.role === 'undercover').length;
@@ -885,35 +883,6 @@ function renderVotingScreen() {
 }
 
 function confirmElimination(idx) {
-  pendingElimIndex = idx;
-  document.getElementById('confirm-elim-name').textContent = gamePlayers[idx].name;
-  openModal('confirmElimModal');
-}
-
-function openDewiDrawModal() {
-  const dewi = gamePlayers.find(p => p.role === 'dewi');
-  if (!dewi) return;
-  const sub = document.getElementById('dewi-draw-subtitle');
-  sub.textContent = dewi.alive
-    ? 'Voting seri! Dewi Keadilan berhak menentukan siapa yang harus dieliminasi sekarang.'
-    : 'Voting seri! Walaupun sudah tereliminasi, Dewi Keadilan tetap berhak menentukan siapa yang tereliminasi.';
-
-  const list = document.getElementById('dewi-draw-list');
-  list.innerHTML = gamePlayers
-    .map((p, idx) => ({ p, idx }))
-    .filter(item => item.p.alive)
-    .map(({ p, idx }) => `
-      <button onclick="selectDewiTarget(${idx})" class="min-h-[46px] px-4 rounded-xl bg-bg hover:bg-purple-500/20 border border-line hover:border-purple-400 text-white font-bold text-sm text-left flex items-center justify-between gap-2 transition">
-        <span class="truncate">${escapeHtml(p.name)}</span>
-        <span class="text-[11px] font-bold text-purple-300 shrink-0">Pilih</span>
-      </button>
-    `).join('');
-
-  openModal('dewiDrawModal');
-}
-
-function selectDewiTarget(idx) {
-  closeModal('dewiDrawModal');
   pendingElimIndex = idx;
   document.getElementById('confirm-elim-name').textContent = gamePlayers[idx].name;
   openModal('confirmElimModal');

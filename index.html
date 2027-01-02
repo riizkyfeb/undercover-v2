@@ -353,12 +353,6 @@
       <!-- Unified 3-column card grid (exact match to Pick Card screen) -->
       <div id="voting-grid" class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md sm:max-w-lg mx-auto"></div>
 
-      <div id="dewi-draw-wrapper" class="hidden max-w-md sm:max-w-lg mx-auto pt-1">
-        <button onclick="openDewiDrawModal()" class="w-full min-h-[46px] px-4 rounded-xl text-sm font-extrabold bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 transition flex items-center justify-center gap-2">
-          <span>⚖️</span> Voting Seri? Panggil Dewi Keadilan
-        </button>
-      </div>
-
       <div id="back-to-disc-wrapper" class="hidden max-w-md sm:max-w-lg mx-auto pt-2">
         <button onclick="showScreen('screen-discussion')" class="w-full min-h-[44px] px-4 rounded-lg text-sm font-semibold bg-surface hover:bg-elevated border border-line text-slate-300 transition">
           ← Kembali ke Layar Diskusi & Timer
@@ -529,25 +523,6 @@
       </div>
       <button onclick="afterEliminationReveal()" class="w-full min-h-[50px] rounded-xl font-extrabold text-base bg-sky-500 hover:bg-sky-400 text-slate-950 transition">
         Lanjutkan
-      </button>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: DEWI KEADILAN (DRAW) ==================== -->
-  <div id="dewiDrawModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-    <div class="pop-in w-full max-w-md bg-surface border border-purple-500/40 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl">
-      <div class="text-center space-y-1">
-        <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-500/15 text-purple-300 border border-purple-500/30">
-          ⚖️ Keputusan Dewi Keadilan
-        </div>
-        <h3 class="text-xl sm:text-2xl font-black text-white">Voting Seri (Draw)</h3>
-        <p id="dewi-draw-subtitle" class="text-xs text-slate-300 leading-relaxed">
-          Dewi Keadilan (tetap berhak menentukan walau sudah tereliminasi) memilih siapa yang harus dieliminasi.
-        </p>
-      </div>
-      <div id="dewi-draw-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1"></div>
-      <button onclick="closeModal('dewiDrawModal')" class="w-full min-h-[44px] rounded-xl font-semibold text-sm bg-bg hover:bg-elevated border border-line text-slate-300 transition">
-        Batal
       </button>
     </div>
   </div>
