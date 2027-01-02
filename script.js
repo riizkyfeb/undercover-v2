@@ -168,6 +168,7 @@ let gameFlowMode = 'direct'; // 'direct' | 'discussion'
 let playerCount = 5;
 let undercoverCount = 1;
 let mrWhiteCount = 1;
+let dewiKeadilanEnabled = false;
 let gamePlayers = []; // { role, word, name, picked, alive }
 let activeCardIndex = null;
 let pickedCount = 0;
@@ -337,10 +338,14 @@ function selectCategory(id) {
 
 function changePlayerCount(delta) {
   playerCount = Math.min(15, Math.max(3, playerCount + delta));
-  while (undercoverCount + mrWhiteCount >= playerCount) {
+  while (undercoverCount + mrWhiteCount + (dewiKeadilanEnabled ? 1 : 0) >= playerCount) {
     if (mrWhiteCount > 0) mrWhiteCount--;
     else if (undercoverCount > 1) undercoverCount--;
-    else break;
+    else if (dewiKeadilanEnabled) {
+      dewiKeadilanEnabled = false;
+      const t = document.getElementById('toggle-dewi-keadilan');
+      if (t) t.checked = false;
+    } else break;
   }
   updateRoleCounts();
 }
@@ -349,7 +354,7 @@ function changeUndercoverCount(delta) {
   const next = undercoverCount + delta;
   if (next < 0) return;
   if (next + mrWhiteCount === 0) return;
-  if (next + mrWhiteCount >= playerCount) return;
+  if (next + mrWhiteCount + (dewiKeadilanEnabled ? 1 : 0) >= playerCount) return;
   undercoverCount = next;
   updateRoleCounts();
 }
@@ -358,13 +363,23 @@ function changeMrWhiteCount(delta) {
   const next = mrWhiteCount + delta;
   if (next < 0) return;
   if (undercoverCount + next === 0) return;
-  if (undercoverCount + next >= playerCount) return;
+  if (undercoverCount + next + (dewiKeadilanEnabled ? 1 : 0) >= playerCount) return;
   mrWhiteCount = next;
   updateRoleCounts();
 }
 
+function toggleDewiKeadilan(enabled) {
+  if (enabled && undercoverCount + mrWhiteCount + 1 >= playerCount) {
+    const t = document.getElementById('toggle-dewi-keadilan');
+    if (t) t.checked = false;
+    return showToast('Tambah jumlah pemain untuk mengaktifkan Dewi Keadilan.');
+  }
+  dewiKeadilanEnabled = !!enabled;
+  updateRoleCounts();
+}
+
 function updateRoleCounts() {
-  const civCount = Math.max(1, playerCount - undercoverCount - mrWhiteCount);
+  const civCount = Math.max(1, playerCount - undercoverCount - mrWhiteCount - (dewiKeadilanEnabled ? 1 : 0));
   document.getElementById('player-count-label').textContent = playerCount;
   document.getElementById('player-count-display').textContent = playerCount;
   document.getElementById('role-civilian-count').textContent = civCount;
@@ -418,15 +433,17 @@ function startGame() {
   pickedCount = 0;
 
   const roles = [];
-  const civCount = playerCount - undercoverCount - mrWhiteCount;
+  const dewiCount = dewiKeadilanEnabled ? 1 : 0;
+  const civCount = playerCount - undercoverCount - mrWhiteCount - dewiCount;
   for (let i = 0; i < civCount; i++) roles.push('civilian');
   for (let i = 0; i < undercoverCount; i++) roles.push('undercover');
   for (let i = 0; i < mrWhiteCount; i++) roles.push('mrwhite');
+  if (dewiKeadilanEnabled) roles.push('dewi');
 
   const shuffledRoles = shuffle(roles);
   gamePlayers = shuffledRoles.map(role => ({
     role,
-    word: role === 'civilian' ? activePair.civilian : role === 'undercover' ? activePair.undercover : '',
+    word: (role === 'civilian' || role === 'dewi') ? activePair.civilian : role === 'undercover' ? activePair.undercover : '',
     name: '',
     picked: false,
     alive: true
@@ -520,6 +537,9 @@ function revealActiveCardWord() {
     if (p.role === 'civilian') {
       roleBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border bg-sky-500/15 text-civ border-sky-500/30';
       roleBadge.textContent = 'Civilian';
+    } else if (p.role === 'dewi') {
+      roleBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border bg-purple-500/15 text-purple-300 border-purple-500/30';
+      roleBadge.textContent = 'Dewi Keadilan';
     } else if (p.role === 'undercover') {
       roleBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border bg-rose-500/15 text-uc border-rose-500/30';
       roleBadge.textContent = 'Undercover';
@@ -535,6 +555,10 @@ function revealActiveCardWord() {
     wordEl.textContent = 'MR. WHITE';
     wordEl.className = 'text-3xl font-black tracking-tight text-mw break-words';
     subEl.textContent = 'Kamu tidak mendapat kata. Dengarkan petunjuk pemain lain dan berbaurlah!';
+  } else if (p.role === 'dewi') {
+    wordEl.textContent = p.word;
+    wordEl.className = 'text-3xl font-black tracking-tight text-purple-300 break-words';
+    subEl.textContent = 'Kamu adalah Dewi Keadilan! Saat voting seri (draw), kamu menentukan siapa yang tereliminasi — tetap aktif walau sudah tereliminasi.';
   } else {
     wordEl.textContent = p.word;
     wordEl.className = 'text-3xl font-black tracking-tight text-white break-words';
@@ -818,8 +842,10 @@ function renderVotingScreen() {
   document.getElementById('vote-first-speaker').textContent = firstSpeakerName;
   document.getElementById('vote-mode-pill').textContent = gameFlowMode === 'direct' ? 'Mode Cepat (1 Device)' : 'Mode Diskusi + Timer';
   document.getElementById('back-to-disc-wrapper').classList.toggle('hidden', gameFlowMode === 'direct');
+  const hasDewi = gamePlayers.some(p => p.role === 'dewi');
+  document.getElementById('dewi-draw-wrapper').classList.toggle('hidden', !hasDewi);
 
-  const aliveCiv = gamePlayers.filter(p => p.alive && p.role === 'civilian').length;
+  const aliveCiv = gamePlayers.filter(p => p.alive && (p.role === 'civilian' || p.role === 'dewi')).length;
   const aliveUc = gamePlayers.filter(p => p.alive && p.role === 'undercover').length;
   const aliveMw = gamePlayers.filter(p => p.alive && p.role === 'mrwhite').length;
   document.getElementById('alive-civ-count').textContent = aliveCiv;
@@ -864,16 +890,47 @@ function confirmElimination(idx) {
   openModal('confirmElimModal');
 }
 
+function openDewiDrawModal() {
+  const dewi = gamePlayers.find(p => p.role === 'dewi');
+  if (!dewi) return;
+  const sub = document.getElementById('dewi-draw-subtitle');
+  sub.textContent = dewi.alive
+    ? 'Voting seri! Dewi Keadilan berhak menentukan siapa yang harus dieliminasi sekarang.'
+    : 'Voting seri! Walaupun sudah tereliminasi, Dewi Keadilan tetap berhak menentukan siapa yang tereliminasi.';
+
+  const list = document.getElementById('dewi-draw-list');
+  list.innerHTML = gamePlayers
+    .map((p, idx) => ({ p, idx }))
+    .filter(item => item.p.alive)
+    .map(({ p, idx }) => `
+      <button onclick="selectDewiTarget(${idx})" class="min-h-[46px] px-4 rounded-xl bg-bg hover:bg-purple-500/20 border border-line hover:border-purple-400 text-white font-bold text-sm text-left flex items-center justify-between gap-2 transition">
+        <span class="truncate">${escapeHtml(p.name)}</span>
+        <span class="text-[11px] font-bold text-purple-300 shrink-0">Pilih</span>
+      </button>
+    `).join('');
+
+  openModal('dewiDrawModal');
+}
+
+function selectDewiTarget(idx) {
+  closeModal('dewiDrawModal');
+  pendingElimIndex = idx;
+  document.getElementById('confirm-elim-name').textContent = gamePlayers[idx].name;
+  openModal('confirmElimModal');
+}
+
 function executeElimination() {
-  closeModal('confirmElimModal');
   if (pendingElimIndex === null) return;
   const p = gamePlayers[pendingElimIndex];
   p.alive = false;
+  pendingElimIndex = null;
+  closeModal('confirmElimModal');
 
   if (p.role === 'mrwhite') {
     document.getElementById('mw-guess-name').textContent = p.name;
     document.getElementById('mw-guess-input').value = '';
     openModal('mrWhiteGuessModal');
+    setTimeout(() => document.getElementById('mw-guess-input').focus(), 120);
     return;
   }
 
@@ -909,7 +966,7 @@ function afterEliminationReveal() {
 }
 
 function checkWinConditionOrContinue() {
-  const aliveCiv = gamePlayers.filter(p => p.alive && p.role === 'civilian').length;
+  const aliveCiv = gamePlayers.filter(p => p.alive && (p.role === 'civilian' || p.role === 'dewi')).length;
   const aliveImpostors = gamePlayers.filter(p => p.alive && (p.role === 'undercover' || p.role === 'mrwhite')).length;
 
   if (aliveImpostors === 0) {
@@ -953,10 +1010,12 @@ function showGameOver(winnerType, title, subtitle) {
   document.getElementById('end-players-list').innerHTML = gamePlayers.map(p => {
     const badgeStyle = p.role === 'civilian'
       ? 'bg-sky-500/15 text-civ border-sky-500/30'
+      : p.role === 'dewi'
+      ? 'bg-purple-500/15 text-purple-300 border-purple-500/30'
       : p.role === 'undercover'
       ? 'bg-rose-500/15 text-uc border-rose-500/30'
       : 'bg-amber-500/15 text-mw border-amber-500/30';
-    const roleLabel = p.role === 'civilian' ? 'Civilian' : p.role === 'undercover' ? 'Undercover' : 'Mr. White';
+    const roleLabel = p.role === 'civilian' ? 'Civilian' : p.role === 'dewi' ? 'Dewi Keadilan' : p.role === 'undercover' ? 'Undercover' : 'Mr. White';
     const wordText = p.role === 'mrwhite' ? 'Tanpa Kata' : p.word;
     return `
       <div class="flex items-center justify-between gap-2 p-3 rounded-lg bg-bg border border-line">

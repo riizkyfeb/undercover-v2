@@ -215,6 +215,20 @@
               </div>
             </div>
 
+            <div class="flex items-center justify-between p-3 rounded-lg bg-bg border border-line">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+                <div>
+                  <div class="text-sm font-bold text-white">Dewi Keadilan</div>
+                  <div class="text-[11px] text-slate-400">Penentu voting seri (tetap aktif walau tereliminasi)</div>
+                </div>
+              </div>
+              <label class="cursor-pointer shrink-0">
+                <input type="checkbox" id="toggle-dewi-keadilan" onchange="toggleDewiKeadilan(this.checked)" class="sr-only peer">
+                <div class="relative w-11 h-6 bg-elevated border border-line rounded-full peer peer-checked:bg-purple-500 peer-checked:border-purple-500 transition after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:w-4 after:h-4 after:transition-all peer-checked:after:translate-x-5"></div>
+              </label>
+            </div>
+
             <label class="flex items-center justify-between gap-3 pt-2 border-t border-line cursor-pointer min-h-[44px]">
               <div>
                 <div class="text-xs font-bold text-slate-200">Tampilkan Nama Peran di Kartu</div>
@@ -338,6 +352,12 @@
 
       <!-- Unified 3-column card grid (exact match to Pick Card screen) -->
       <div id="voting-grid" class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md sm:max-w-lg mx-auto"></div>
+
+      <div id="dewi-draw-wrapper" class="hidden max-w-md sm:max-w-lg mx-auto pt-1">
+        <button onclick="openDewiDrawModal()" class="w-full min-h-[46px] px-4 rounded-xl text-sm font-extrabold bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 transition flex items-center justify-center gap-2">
+          <span>⚖️</span> Voting Seri? Panggil Dewi Keadilan
+        </button>
+      </div>
 
       <div id="back-to-disc-wrapper" class="hidden max-w-md sm:max-w-lg mx-auto pt-2">
         <button onclick="showScreen('screen-discussion')" class="w-full min-h-[44px] px-4 rounded-lg text-sm font-semibold bg-surface hover:bg-elevated border border-line text-slate-300 transition">
@@ -513,6 +533,25 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: DEWI KEADILAN (DRAW) ==================== -->
+  <div id="dewiDrawModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="pop-in w-full max-w-md bg-surface border border-purple-500/40 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="text-center space-y-1">
+        <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-500/15 text-purple-300 border border-purple-500/30">
+          ⚖️ Keputusan Dewi Keadilan
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black text-white">Voting Seri (Draw)</h3>
+        <p id="dewi-draw-subtitle" class="text-xs text-slate-300 leading-relaxed">
+          Dewi Keadilan (tetap berhak menentukan walau sudah tereliminasi) memilih siapa yang harus dieliminasi.
+        </p>
+      </div>
+      <div id="dewi-draw-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1"></div>
+      <button onclick="closeModal('dewiDrawModal')" class="w-full min-h-[44px] rounded-xl font-semibold text-sm bg-bg hover:bg-elevated border border-line text-slate-300 transition">
+        Batal
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: TOPIC & WORD MANAGER ==================== -->
   <div id="topicManagerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm">
     <div class="pop-in w-full max-w-3xl max-h-[90vh] flex flex-col bg-surface border border-line rounded-2xl shadow-2xl overflow-hidden">
@@ -611,6 +650,10 @@
           <div class="p-3.5 rounded-xl bg-bg border border-amber-500/30">
             <div class="font-bold text-mw mb-0.5">Mr. White</div>
             <p class="text-xs text-slate-300">Tidak mendapat kata. Jika tereliminasi, Mr. White mendapat 1 kesempatan menebak kata Civilian untuk langsung menang.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-bg border border-purple-500/30">
+            <div class="font-bold text-purple-300 mb-0.5">Dewi Keadilan</div>
+            <p class="text-xs text-slate-300">Mendapat kata Civilian. Jika hasil voting seri (draw), Dewi Keadilan menentukan siapa yang tereliminasi — tetap aktif walaupun sudah tereliminasi.</p>
           </div>
         </div>
         <p class="text-xs text-slate-400">
